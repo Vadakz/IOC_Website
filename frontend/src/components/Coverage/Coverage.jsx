@@ -1,5 +1,4 @@
-
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import "./Coverage.css";
 import "leaflet/dist/leaflet.css";
 
@@ -147,7 +146,7 @@ function CoverageMapFit() {
 
       map.fitBounds(bounds, {
         padding: [35, 35],
-        maxZoom: window.innerWidth <= 600 ? 5.5:6,
+        maxZoom: window.innerWidth <= 600 ? 5.5 : 6,
         animate: false,
       });
     };
@@ -161,6 +160,30 @@ function CoverageMapFit() {
       window.removeEventListener("resize", fitMap);
     };
   }, [map]);
+
+  return null;
+}
+
+function CoverageMapFocus({ selectedLocation }) {
+  const map = useMap();
+  const isFirstRender = useRef(true);
+
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+
+    const location = locations.find(
+      (item) => item.name === selectedLocation
+    );
+
+    if (location) {
+      map.flyTo(location.coordinates, 6.5, {
+        duration: 1.2,
+      });
+    }
+  }, [selectedLocation, map]);
 
   return null;
 }
@@ -264,8 +287,8 @@ export default function Coverage() {
                   <button
                     type="button"
                     className={`coverage-location-card ${selectedLocation === location.name
-                        ? "coverage-location-selected"
-                        : ""
+                      ? "coverage-location-selected"
+                      : ""
                       } ${location.type === "hq"
                         ? "coverage-hq-card"
                         : ""
@@ -398,24 +421,36 @@ export default function Coverage() {
 
             {/* LEAFLET MAP */}
 
+
             <MapContainer
               center={[24.2, 45]}
-              zoom={5}
-              minZoom={4}
-              maxZoom={7}
+              zoom={6.5}
+              minZoom={6.5}
+              maxZoom={6.5}
+              zoomSnap={0.5}
+              zoomDelta={0.5}
               dragging={false}
               scrollWheelZoom={false}
               doubleClickZoom={false}
+              touchZoom={false}
+              boxZoom={false}
+              keyboard={false}
               zoomControl={false}
               className="coverage-live-map"
             >
 
-              <CoverageMapFit />
+
+
+
 
               <TileLayer
-                attribution='&copy; <a href="https://www.maptiler.com/copyright/">MapTiler</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
-                url={`https://api.maptiler.com/maps/dataviz-dark/{z}/{x}/{y}.png?key=${import.meta.env.VITE_MAPTILER_KEY}`}
+                attribution='&copy; <a href="https://www.maptiler.com/copyright/">MapTiler</a> &copy; OpenStreetMap contributors'
+                url={`https://api.maptiler.com/maps/streets-v2/{z}/{x}/{y}.png?key=${import.meta.env.VITE_MAPTILER_KEY}&language=en`}
+                tileSize={512}
+                zoomOffset={-1}
+
               />
+
 
               {/* ============================================
                   CONNECTION LINES FROM RIYADH HQ

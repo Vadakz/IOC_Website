@@ -207,7 +207,7 @@ const en = {
   servicesSection: {
     label: "Our Services",
 
-    title: "Six Services. One Standard Of Delivery.",
+    title: "Four Verticals. One Standard Of Delivery.",
 
     description:
       "From daily workplace care to critical building systems, IOC/ECO delivers services shaped around your facility and operational needs.",
@@ -1093,13 +1093,13 @@ const ar = {
     clients:
       "عملاؤنا",
 
-      aboutIOC: "نبذة عن شركة IOC",
+    aboutIOC: "نبذة عن شركة IOC",
 
     gallery:
       "المعرض",
 
     insights:
-      "المدونات والرؤى",  
+      "المدونات والرؤى",
 
     contact:
       "اتصل بنا",
@@ -1115,7 +1115,7 @@ const ar = {
 
     selectLanguage:
       "اختر اللغة",
-    
+
     overview: "نظرة عامة",
   },
 
@@ -1347,7 +1347,7 @@ const ar = {
       "خدماتنا",
 
     title:
-      "ست خدمات، بمعيار واحد للأداء.",
+      "أربع قطاعات. معيار واحد للتوصيل",
 
     description:
       "من العناية اليومية بمكان العمل إلى أنظمة المباني الحيوية، تقدم IOC/ECO خدمات مصممة وفق احتياجات منشأتك وعملياتك.",

@@ -10,7 +10,7 @@ const services = [
   {
     id: 1,
     slug: "WasteManagement",
-    title: "Waste Management Services",
+    title: "Waste Management",
     menuTitle: "Waste Management",
     category: "Environmental Services",
 
@@ -77,7 +77,7 @@ const services = [
   {
     id: 2,
     slug: "PestControl",
-    title: "Pest Control Services",
+    title: "Pest Control",
     menuTitle: "Pest Control",
     category: "Integrated Pest Management",
 

@@ -122,10 +122,10 @@ function Insights() {
             )}
           </p>
 
-          <a href="#insights-articles" className="insights-hero-button">
+          {/*<a href="#insights-articles" className="insights-hero-button">
             {t("insights.exploreButton", "Explore Articles")}
             <span aria-hidden="true">→</span>
-          </a>
+          </a>*/}
         </div>
 
         <div className="insights-hero-decoration"></div>
