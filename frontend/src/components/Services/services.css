@@ -133,8 +133,6 @@
 
 .service-card:hover,
 .service-card:focus-visible {
-  transform: translateY(-7px);
-
   border-color:
     rgba(27, 177, 174, 0.4);
 
@@ -143,6 +141,7 @@
 
   outline: none;
 }
+
 
 .service-card:hover::before,
 .service-card:focus-visible::before {
@@ -440,4 +439,14 @@
   .service-card p {
     font-size: 13px;
   }
+}
+
+
+.services-grid > div {
+  display: flex;
+  min-width: 0;
+}
+
+.services-grid > div > .service-card {
+  flex: 1;
 }

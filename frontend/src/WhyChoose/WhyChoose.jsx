@@ -1,6 +1,7 @@
 import "./WhyChoose.css";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { motion } from "framer-motion";
 
 const strengths = [
   {
@@ -69,6 +70,60 @@ const strengths = [
   },
 ];
 
+const fadeUp = {
+  hidden: {
+    opacity: 0,
+    y: 35,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.75,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+const fadeLeft = {
+  hidden: {
+    opacity: 0,
+    x: -35,
+  },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: 0.8,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+const fadeRight = {
+  hidden: {
+    opacity: 0,
+    x: 35,
+  },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: 0.8,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+const staggerContainer = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.15,
+    },
+  },
+};
+
 export default function WhyChoose() {
   const { t } = useTranslation();
   const localizedStrengths = t("whyChoose.strengths", {
@@ -78,34 +133,60 @@ export default function WhyChoose() {
   return (
     <section className="why-choose-section" id="why-choose">
       <div className="why-choose-container">
-        <div className="why-choose-header">
-          <div className="why-choose-heading">
-            <span className="why-choose-label">{t("whyChoose.label")}</span>
+        <motion.div
+          className="why-choose-header"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+        >
+          <motion.div
+            className="why-choose-heading"
+            variants={fadeLeft}
+          >
+            <span className="why-choose-label">
+              {t("whyChoose.label")}
+            </span>
 
             <h2>
               {t("whyChoose.title")}
               <span> {t("whyChoose.titleAccent")}</span>
             </h2>
-          </div>
+          </motion.div>
 
-          <div className="why-choose-intro">
-            <p>
-              {t("whyChoose.intro")}
-            </p>
+          <motion.div
+            className="why-choose-intro"
+            variants={fadeRight}
+          >
+            <p>{t("whyChoose.intro")}</p>
 
             <div className="why-choose-highlight">
               <strong>40+</strong>
               <span>{t("whyChoose.years")}</span>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
-        <div className="why-choose-grid">
+        <motion.div
+          className="why-choose-grid"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+        >
           {strengths.map((strength, index) => {
             const content = localizedStrengths[index];
 
             return (
-              <article className="why-choose-card" key={content.title}>
+              <motion.article
+                className="why-choose-card"
+                key={content.title}
+                variants={fadeUp}
+                whileHover={{
+                  y: -8,
+                  transition: { duration: 0.3 },
+                }}
+              >
                 <div className="why-choose-card-top">
                   <div className="why-choose-icon">{strength.icon}</div>
                   <span className="why-choose-number">{strength.number}</span>
@@ -123,10 +204,10 @@ export default function WhyChoose() {
                     </li>
                   ))}
                 </ul>
-              </article>
+              </motion.article>
             );
           })}
-        </div>
+        </motion.div>
 
         <div className="why-choose-bottom">
           <div>
@@ -141,7 +222,7 @@ export default function WhyChoose() {
             {t("whyChoose.industriesLink")}
             <span aria-hidden="true">{t("common.arrow")}</span>
           </Link>
-          
+
         </div>
       </div>
     </section>

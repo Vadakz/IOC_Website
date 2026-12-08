@@ -1,9 +1,48 @@
-
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { motion } from "framer-motion";
 import "./Hero.css";
 import heroBackground from "../../assets/images/hero-bg.jpg";
 import CountUp from "../../components/CountUp";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 35 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.8,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+const staggerContainer = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.15,
+    },
+  },
+};
+
+// Statistics enter from the right, one card at a time.
+// The reversed delay makes the rightmost card appear first.
+const statCardReveal = {
+  hidden: {
+    opacity: 0,
+    x: 65,
+  },
+  visible: (delayOrder) => ({
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: 0.7,
+      delay: delayOrder * 0.2,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  }),
+};
 
 export default function Hero() {
   const { t } = useTranslation();
@@ -31,77 +70,106 @@ export default function Hero() {
     >
       <div className="hero-overlay" />
 
-      <div className="hero-decoration hero-decoration-one" />
-      <div className="hero-decoration hero-decoration-two" />
+      <motion.div
+        className="hero-decoration hero-decoration-one"
+        initial={{ opacity: 0, scale: 0.8 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1.5 }}
+      />
+
+      <motion.div
+        className="hero-decoration hero-decoration-two"
+        initial={{ opacity: 0, scale: 0.8 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1.8, delay: 0.2 }}
+      />
 
       <div className="hero-container">
-        <div className="hero-content">
-          <div className="hero-eyebrow">
+        <motion.div
+          className="hero-content"
+          variants={staggerContainer}
+          initial="hidden"
+          animate="visible"
+        >
+          <motion.div className="hero-eyebrow" variants={fadeUp}>
             <span className="hero-eyebrow-line" />
             {t("hero.label")}
-          </div>
+          </motion.div>
 
-          <h1>
+          <motion.h1 variants={fadeUp}>
             {t("hero.titleFirst")}
             <span>{t("hero.titleSecond")}</span>
-          </h1>
+          </motion.h1>
 
-          <p className="hero-description">
+          <motion.p className="hero-description" variants={fadeUp}>
             {t("hero.description")}
-          </p>
+          </motion.p>
 
-          <div className="hero-actions">
+          <motion.div className="hero-actions" variants={fadeUp}>
             <button
               type="button"
               className="hero-button hero-button-primary"
               onClick={() => scrollToSection("services")}
             >
               {t("hero.explore")}
-              <span aria-hidden="true">
-                {t("common.arrow")}
-              </span>
+              <span aria-hidden="true">{t("common.arrow")}</span>
             </button>
 
-            <Link
-              to="/contact"
-              className="hero-button hero-button-secondary"
-            >
+            <Link to="/contact" className="hero-button hero-button-secondary">
               {t("hero.requestQuote")}
             </Link>
-          </div>
+          </motion.div>
 
-          <div className="hero-certifications">
+          <motion.div
+            className="hero-certifications"
+            variants={staggerContainer}
+          >
             {badges.map((badge) => (
-              <span key={badge}>{badge}</span>
+              <motion.span key={badge} variants={fadeUp}>
+                {badge}
+              </motion.span>
             ))}
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
-        <div className="hero-statistics">
-          {statistics.map((stat) => (
-            <article
+        <motion.div
+          className="hero-statistics"
+          initial="hidden"
+          animate="visible"
+        >
+          {statistics.map((stat, index) => (
+            <motion.article
               className="hero-stat-card"
               key={stat.label}
+              custom={statistics.length - index - 1}
+              variants={statCardReveal}
+              whileHover={{
+                y: -8,
+                transition: { duration: 0.25 },
+              }}
             >
               <strong>
                 <CountUp value={stat.value} duration={2200} />
               </strong>
 
               <span>{stat.label}</span>
-            </article>
+            </motion.article>
           ))}
-        </div>
+        </motion.div>
       </div>
 
-      <button
+      <motion.button
         type="button"
         className="hero-scroll"
         aria-label={t("hero.scrollLabel")}
         onClick={() => scrollToSection("about")}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.5, duration: 0.8 }}
       >
         <span>{t("hero.scroll")}</span>
         <span className="hero-scroll-line" />
-      </button>
+      </motion.button>
     </section>
   );
 }

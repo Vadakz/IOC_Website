@@ -1,0 +1,220 @@
+/* ==========================================================
+   HOME PAGE - INSIGHTS PREVIEW
+========================================================== */
+
+.home-insights-section {
+  padding: 90px 0 100px;
+  background: #f6f9fb;
+  color: #142b45;
+  font-family: "Poppins", sans-serif;
+  overflow: hidden;
+}
+
+.home-insights-container {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.home-insights-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 34px;
+}
+
+.home-insights-eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: #009da9;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.home-insights-heading h2 {
+  margin: 0;
+  color: #102c48;
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.home-insights-heading-copy > p {
+  max-width: 620px;
+  margin: 10px 0 0;
+  color: #697989;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.home-insights-view-all {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 18px;
+  border: 1px solid #0b3554;
+  border-radius: 4px;
+  color: #0b3554;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.home-insights-view-all:hover {
+  transform: translateY(-2px);
+  background: #0b3554;
+  color: #ffffff;
+}
+
+.home-insights-view-all span {
+  font-size: 17px;
+  line-height: 1;
+}
+
+.home-insights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.home-insights-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #e7edf1;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 5px 20px rgba(15, 43, 67, 0.04);
+  transition: box-shadow 0.3s ease;
+}
+
+.home-insights-card:hover {
+  box-shadow: 0 14px 30px rgba(15, 43, 67, 0.1);
+}
+
+.home-insights-card-image {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  background: #e8eef1;
+}
+
+.home-insights-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+
+.home-insights-card:hover .home-insights-card-image img {
+  transform: scale(1.05);
+}
+
+.home-insights-card-category {
+  position: absolute;
+  bottom: 15px;
+  inset-inline-start: 15px;
+  padding: 7px 11px;
+  border-radius: 3px;
+  background: #35d0c4;
+  color: #092b42;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.home-insights-card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 23px;
+}
+
+.home-insights-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 13px;
+  color: #91a0ac;
+  font-size: 10px;
+}
+
+.home-insights-card-content h3 {
+  margin: 0 0 11px;
+  color: #102c48;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.home-insights-card-content > p {
+  margin: 0;
+  color: #71808e;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.home-insights-coming-soon {
+  align-self: flex-end;
+  margin-top: auto;
+  padding-top: 18px;
+  color: #009da9;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+@media (max-width: 992px) {
+  .home-insights-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 650px) {
+  .home-insights-section {
+    padding: 60px 0 70px;
+  }
+
+  .home-insights-container {
+    width: calc(100% - 36px);
+  }
+
+  .home-insights-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 25px;
+  }
+
+  .home-insights-heading-copy > p {
+    font-size: 12px;
+  }
+
+  .home-insights-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .home-insights-card-image {
+    height: 220px;
+  }
+
+  .home-insights-card-content {
+    padding: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-insights-section *,
+  .home-insights-section *::before,
+  .home-insights-section *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

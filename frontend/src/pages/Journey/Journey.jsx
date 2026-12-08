@@ -1,11 +1,12 @@
-import "./Journey.css";
 
+import "./Journey.css";
 
 import { useTranslation } from "react-i18next";
 import mawaridLogo from "../../assets/images/mawarid-logo.png";
 import ecoLogo from "../../assets/images/eco-logo.png";
 import iocLogo from "../../assets/images/ioc-logo.png";
 import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
 
 import {
     FaArrowRight,
@@ -25,19 +26,71 @@ import PageTransition from "../../components/PageTransition";
 ========================================================== */
 
 const journeyStats = [
-    {
-        key: "years",
-        icon: FaClock,
-    },
-    {
-        key: "clients",
-        icon: FaUsers,
-    },
-    {
-        key: "coverage",
-        icon: FaGlobeAsia,
-    },
+    { key: "years", icon: FaClock },
+    { key: "clients", icon: FaUsers },
+    { key: "coverage", icon: FaGlobeAsia },
 ];
+
+
+/* ==========================================================
+   JOURNEY ANIMATION VARIANTS
+========================================================== */
+
+const journeyContainer = {
+    hidden: {},
+    visible: {
+        transition: {
+            staggerChildren: 0.16,
+            delayChildren: 0.1,
+        },
+    },
+};
+
+const journeyItem = {
+    hidden: {
+        opacity: 0,
+        y: 30,
+    },
+    visible: {
+        opacity: 1,
+        y: 0,
+        transition: {
+            duration: 0.75,
+            ease: [0.22, 1, 0.36, 1],
+        },
+    },
+};
+
+const journeyLeft = {
+    hidden: {
+        opacity: 0,
+        x: -35,
+    },
+    visible: {
+        opacity: 1,
+        x: 0,
+        transition: {
+            duration: 0.8,
+            ease: [0.22, 1, 0.36, 1],
+        },
+    },
+};
+
+const journeyRight = {
+    hidden: {
+        opacity: 0,
+        x: 35,
+    },
+    visible: {
+        opacity: 1,
+        x: 0,
+        transition: {
+            duration: 0.8,
+            ease: [0.22, 1, 0.36, 1],
+        },
+    },
+};
+
 
 /* ==========================================================
    JOURNEY PAGE
@@ -67,26 +120,36 @@ export default function Journey() {
             <main className="journey-page">
 
                 {/* ======================================================
-            HERO SECTION
-        ====================================================== */}
+                    HERO SECTION
+                ====================================================== */}
 
                 <section className="journey-hero">
-                    <div className="journey-container journey-hero-content">
-
-                        <span className="journey-eyebrow">
+                    <motion.div
+                        className="journey-container journey-hero-content"
+                        variants={journeyContainer}
+                        initial="hidden"
+                        animate="visible"
+                    >
+                        <motion.span
+                            className="journey-eyebrow"
+                            variants={journeyItem}
+                        >
                             {t("journey.hero.label")}
-                        </span>
+                        </motion.span>
 
-                        <h1>
+                        <motion.h1 variants={journeyItem}>
                             {t("journey.hero.title")}
                             <span> {t("journey.hero.accent")}</span>
-                        </h1>
+                        </motion.h1>
 
-                        <p>
+                        <motion.p variants={journeyItem}>
                             {t("journey.hero.description")}
-                        </p>
+                        </motion.p>
 
-                        <div className="journey-hero-years">
+                        <motion.div
+                            className="journey-hero-years"
+                            variants={journeyItem}
+                        >
                             <span>1968</span>
 
                             <div className="journey-hero-line">
@@ -94,22 +157,28 @@ export default function Journey() {
                             </div>
 
                             <span>{t("journey.hero.today")}</span>
-                        </div>
-
-                    </div>
+                        </motion.div>
+                    </motion.div>
                 </section>
 
 
                 {/* ======================================================
-            FOUNDATION SECTION
-            MAWARID HOLDING — 1968
-        ====================================================== */}
+                    FOUNDATION SECTION
+                    MAWARID HOLDING — 1968
+                ====================================================== */}
 
                 <section className="journey-foundation">
-                    <div className="journey-container">
-
-                        <div className="journey-section-heading">
-
+                    <motion.div
+                        className="journey-container"
+                        variants={journeyContainer}
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: true, amount: 0.2 }}
+                    >
+                        <motion.div
+                            className="journey-section-heading"
+                            variants={journeyItem}
+                        >
                             <div>
                                 <span className="journey-eyebrow">
                                     {t("journey.foundation.label")}
@@ -123,12 +192,12 @@ export default function Journey() {
                             <p>
                                 {t("journey.foundation.description")}
                             </p>
+                        </motion.div>
 
-                        </div>
-
-
-                        <div className="journey-foundation-card">
-
+                        <motion.div
+                            className="journey-foundation-card"
+                            variants={journeyItem}
+                        >
                             <div className="journey-foundation-year">
                                 <span>1968</span>
                             </div>
@@ -141,7 +210,6 @@ export default function Journey() {
                             </div>
 
                             <div className="journey-foundation-content">
-
                                 <span>
                                     {t("journey.foundation.companyType")}
                                 </span>
@@ -153,49 +221,64 @@ export default function Journey() {
                                 <p>
                                     {t("journey.foundation.text")}
                                 </p>
-
                             </div>
-
-                        </div>
-
-                    </div>
+                        </motion.div>
+                    </motion.div>
                 </section>
 
 
                 {/* ======================================================
-            ECO + IOC CONNECTION
-        ====================================================== */}
+                    ECO + IOC CONNECTION
+                ====================================================== */}
 
                 <section className="journey-connection">
                     <div className="journey-container">
 
-                        <div className="journey-connection-heading">
-
-                            <span className="journey-eyebrow">
+                        <motion.div
+                            className="journey-connection-heading"
+                            variants={journeyContainer}
+                            initial="hidden"
+                            whileInView="visible"
+                            viewport={{ once: true, amount: 0.2 }}
+                        >
+                            <motion.span
+                                className="journey-eyebrow"
+                                variants={journeyItem}
+                            >
                                 {t("journey.connection.label")}
-                            </span>
+                            </motion.span>
 
-                            <h2>
+                            <motion.h2 variants={journeyItem}>
                                 {t("journey.connection.title")}
-                            </h2>
+                            </motion.h2>
 
-                            <p>
+                            <motion.p variants={journeyItem}>
                                 {t("journey.connection.description")}
-                            </p>
-
-                        </div>
+                            </motion.p>
+                        </motion.div>
 
 
                         {/* ==================================================
-                MAWARID HOLDING
-            ================================================== */}
+                            MAWARID HOLDING
+                        ================================================== */}
 
-                        <div className="journey-group-structure">
+                        <motion.div
+                            className="journey-group-structure"
+                            variants={journeyContainer}
+                            initial="hidden"
+                            whileInView="visible"
+                            viewport={{ once: true, amount: 0.15 }}
+                        >
 
-                            <div className="journey-parent-company">
-
+                            <motion.div
+                                className="journey-parent-company"
+                                variants={journeyItem}
+                            >
                                 <div className="journey-company-mark">
-                                    <img src={mawaridLogo} alt="Mawarid Holding" />
+                                    <img
+                                        src={mawaridLogo}
+                                        alt="Mawarid Holding"
+                                    />
                                 </div>
 
                                 <div>
@@ -207,31 +290,41 @@ export default function Journey() {
                                         Mawarid Holding
                                     </h3>
                                 </div>
-
-                            </div>
+                            </motion.div>
 
 
                             {/* CONNECTION LINE */}
 
-                            <div className="journey-connection-line">
+                            <motion.div
+                                className="journey-connection-line"
+                                variants={journeyItem}
+                            >
                                 <span />
-                            </div>
+                            </motion.div>
 
 
                             {/* ==================================================
-                  SISTER COMPANIES
-              ================================================== */}
+                                SISTER COMPANIES
+                            ================================================== */}
 
-                            <div className="journey-sister-companies">
+                            <motion.div
+                                className="journey-sister-companies"
+                                variants={journeyContainer}
+                            >
 
                                 {/* ================= ECO ================= */}
 
-                                <article className="journey-company-card journey-eco-card">
-
+                                <motion.article
+                                    className="journey-company-card journey-eco-card"
+                                    variants={journeyLeft}
+                                >
                                     <div className="journey-company-top">
 
                                         <div className="journey-company-mark">
-                                            <img src={ecoLogo} alt="ECO" />
+                                            <img
+                                                src={ecoLogo}
+                                                alt="ECO"
+                                            />
                                         </div>
 
                                         <span className="journey-company-badge">
@@ -255,18 +348,22 @@ export default function Journey() {
                                     <div className="journey-company-note">
                                         {t("journey.eco.note")}
                                     </div>
-
-                                </article>
+                                </motion.article>
 
 
                                 {/* ================= IOC ================= */}
 
-                                <article className="journey-company-card journey-ioc-card">
-
+                                <motion.article
+                                    className="journey-company-card journey-ioc-card"
+                                    variants={journeyRight}
+                                >
                                     <div className="journey-company-top">
 
                                         <div className="journey-company-mark journey-company-mark-ioc">
-                                            <img src={iocLogo} alt="IOC" />
+                                            <img
+                                                src={iocLogo}
+                                                alt="IOC"
+                                            />
                                         </div>
 
                                         <span className="journey-company-badge">
@@ -290,26 +387,28 @@ export default function Journey() {
                                     <div className="journey-company-note">
                                         {t("journey.ioc.note")}
                                     </div>
+                                </motion.article>
 
-                                </article>
-
-                            </div>
-
-                        </div>
-
+                            </motion.div>
+                        </motion.div>
                     </div>
                 </section>
 
 
                 {/* ======================================================
-            YOU MAY KNOW US THROUGH ECO
-        ====================================================== */}
+                    YOU MAY KNOW US THROUGH ECO
+                ====================================================== */}
 
                 <section className="journey-legacy">
                     <div className="journey-container">
 
-                        <div className="journey-legacy-card">
-
+                        <motion.div
+                            className="journey-legacy-card"
+                            variants={journeyItem}
+                            initial="hidden"
+                            whileInView="visible"
+                            viewport={{ once: true, amount: 0.2 }}
+                        >
                             <div className="journey-legacy-icon">
                                 <FaShieldAlt />
                             </div>
@@ -333,48 +432,57 @@ export default function Journey() {
                                 </div>
 
                             </div>
-
-                        </div>
-
+                        </motion.div>
                     </div>
                 </section>
 
 
 
-
                 {/* ======================================================
-            IOC TODAY
-        ====================================================== */}
+    IOC TODAY
+====================================================== */}
 
                 <section className="journey-today">
                     <div className="journey-container">
 
-                        <div className="journey-today-layout">
+                        <motion.div
+                            className="journey-today-layout"
+                            variants={journeyContainer}
+                            initial="hidden"
+                            whileInView="visible"
+                            viewport={{ once: true, amount: 0.25 }}
+                        >
 
-                            {/* ================================================
-                  LEFT CONTENT
-              ================================================ */}
+                            {/* LEFT CONTENT */}
 
-                            <div className="journey-today-content">
+                            <motion.div
+                                className="journey-today-content"
+                                variants={journeyLeft}
+                            >
 
-                                <span className="journey-eyebrow">
+                                <motion.span
+                                    className="journey-eyebrow"
+                                    variants={journeyItem}
+                                >
                                     {t("journey.today.label")}
-                                </span>
+                                </motion.span>
 
-                                <h2>
+                                <motion.h2 variants={journeyItem}>
                                     {t("journey.today.title")}
                                     <span>
                                         {" "}
                                         {t("journey.today.accent")}
                                     </span>
-                                </h2>
+                                </motion.h2>
 
-                                <p>
+                                <motion.p variants={journeyItem}>
                                     {t("journey.today.description")}
-                                </p>
+                                </motion.p>
 
-                                <div className="journey-sustainability">
-
+                                <motion.div
+                                    className="journey-sustainability"
+                                    variants={journeyItem}
+                                >
                                     <FaLeaf />
 
                                     <div>
@@ -386,25 +494,26 @@ export default function Journey() {
                                             {t("journey.today.sustainability")}
                                         </strong>
                                     </div>
+                                </motion.div>
 
-                                </div>
-
-                            </div>
+                            </motion.div>
 
 
-                            {/* ================================================
-                  STATS
-              ================================================ */}
+                            {/* RIGHT STATISTICS */}
 
-                            <div className="journey-stats">
+                            <motion.div
+                                className="journey-stats"
+                                variants={journeyContainer}
+                            >
 
                                 {journeyStats.map((stat) => {
                                     const Icon = stat.icon;
 
                                     return (
-                                        <div
+                                        <motion.div
                                             className="journey-stat-card"
                                             key={stat.key}
+                                            variants={journeyRight}
                                         >
 
                                             <Icon />
@@ -421,26 +530,32 @@ export default function Journey() {
                                                 )}
                                             </span>
 
-                                        </div>
+                                        </motion.div>
                                     );
                                 })}
 
-                            </div>
+                            </motion.div>
 
-                        </div>
+                        </motion.div>
 
                     </div>
                 </section>
 
 
+
                 {/* ======================================================
-            FINAL CTA
-        ====================================================== */}
+                    FINAL CTA
+                ====================================================== */}
 
                 <section className="journey-cta">
-                    <div className="journey-container journey-cta-content">
-
-                        <div>
+                    <motion.div
+                        className="journey-container journey-cta-content"
+                        variants={journeyContainer}
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: true, amount: 0.2 }}
+                    >
+                        <motion.div variants={journeyLeft}>
                             <span>
                                 {t("journey.cta.label")}
                             </span>
@@ -452,21 +567,23 @@ export default function Journey() {
                             <p>
                                 {t("journey.cta.description")}
                             </p>
-                        </div>
+                        </motion.div>
 
-                        <button
+                        <motion.button
                             type="button"
                             onClick={goToServices}
                             className="journey-cta-button"
+                            variants={journeyRight}
+                            whileHover={{ y: -3 }}
+                            whileTap={{ scale: 0.97 }}
                         >
                             {t("journey.cta.button")}
 
                             <span aria-hidden="true">
                                 <FaArrowRight />
                             </span>
-                        </button>
-
-                    </div>
+                        </motion.button>
+                    </motion.div>
                 </section>
 
             </main>

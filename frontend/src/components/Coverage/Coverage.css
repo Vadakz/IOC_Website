@@ -896,3 +896,67 @@ button.coverage-location-card:hover {
     height: 360px;
   }
 }
+
+
+/* ==========================================
+   PREMIUM COVERAGE ANIMATION ENHANCEMENTS
+========================================== */
+
+.coverage-hero,
+.coverage-layout {
+  will-change: opacity, transform;
+}
+
+.coverage-hero-visual {
+  transform-origin: center;
+  transition: filter 0.4s ease;
+}
+
+.coverage-hero-visual:hover {
+  filter: brightness(1.08);
+}
+
+.coverage-hero-stat {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.coverage-hero-stat:hover {
+  transform: translateY(-5px);
+  border-color: rgba(25, 170, 164, 0.4);
+  box-shadow: 0 14px 28px rgba(14, 54, 76, 0.12);
+}
+
+.coverage-location-card {
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.coverage-location-card:focus-visible {
+  outline: 2px solid #19aaa4;
+  outline-offset: 3px;
+}
+
+.coverage-map-card {
+  transition: box-shadow 0.3s ease;
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .coverage-hero-stat,
+  .coverage-location-card,
+  .coverage-map-card,
+  .coverage-hero-visual {
+    transition: none !important;
+  }
+
+  .coverage-hero-stat:hover,
+  .coverage-location-card:hover {
+    transform: none;
+  }
+}

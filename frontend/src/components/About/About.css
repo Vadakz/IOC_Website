@@ -31,16 +31,11 @@
 
 .about-image-wrapper {
     position: relative;
-
     overflow: hidden;
-
     border-radius: 26px;
 
     box-shadow:
         0 30px 70px rgba(0, 0, 0, 0.14);
-
-    animation:
-        aboutFadeLeft 0.8s ease both;
 }
 
 .about-image {
@@ -68,8 +63,7 @@
 ========================================================== */
 
 .about-content {
-    animation:
-        aboutFadeRight 0.8s ease both;
+    position: relative;
 }
 
 
@@ -267,42 +261,7 @@
    ANIMATIONS
 ========================================================== */
 
-@keyframes aboutFadeLeft {
 
-    from {
-        opacity: 0;
-
-        transform:
-            translateX(-35px);
-    }
-
-    to {
-        opacity: 1;
-
-        transform:
-            translateX(0);
-    }
-
-}
-
-
-@keyframes aboutFadeRight {
-
-    from {
-        opacity: 0;
-
-        transform:
-            translateX(35px);
-    }
-
-    to {
-        opacity: 1;
-
-        transform:
-            translateX(0);
-    }
-
-}
 
 
 /* ==========================================================

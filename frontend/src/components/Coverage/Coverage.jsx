@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import "./Coverage.css";
 import "leaflet/dist/leaflet.css";
+import { motion } from "framer-motion";
 
 import {
   MapContainer,
@@ -188,6 +189,61 @@ function CoverageMapFocus({ selectedLocation }) {
   return null;
 }
 
+
+const revealUp = {
+  hidden: {
+    opacity: 0,
+    y: 35,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.75,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+const revealLeft = {
+  hidden: {
+    opacity: 0,
+    x: -35,
+  },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: 0.85,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+const revealRight = {
+  hidden: {
+    opacity: 0,
+    x: 35,
+  },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: 0.85,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+const staggerChildren = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.13,
+    },
+  },
+};
+
 /* ==========================================================
    COVERAGE COMPONENT
 ========================================================== */
@@ -213,8 +269,17 @@ export default function Coverage() {
             PREMIUM COVERAGE HERO
         ================================================== */}
 
-        <div className="coverage-hero">
-          <div className="coverage-hero-copy">
+        <motion.div
+          className="coverage-hero"
+          variants={staggerChildren}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+        >
+          <motion.div
+            className="coverage-hero-copy"
+            variants={revealLeft}
+          >
             <div className="coverage-hero-eyebrow">
               <span className="coverage-hero-pin">⌖</span>
               <span>{t("coverage.label")}</span>
@@ -227,26 +292,36 @@ export default function Coverage() {
             </h2>
 
             <p>{t("coverage.description")}</p>
-          </div>
+          </motion.div>
 
-          <div className="coverage-hero-visual" aria-hidden="true">
+          <motion.div
+            className="coverage-hero-visual"
+            aria-hidden="true"
+            variants={revealUp}
+          >
             <div className="coverage-hero-city-glow" />
             <span className="coverage-hero-city-label">RIYADH</span>
-            <span className="coverage-hero-city-subtitle">KINGDOM OF SAUDI ARABIA</span>
-          </div>
+            <span className="coverage-hero-city-subtitle">
+              KINGDOM OF SAUDI ARABIA
+            </span>
+          </motion.div>
 
-          <div className="coverage-hero-stats">
-            {Array.isArray(coverageStats) && coverageStats.map((stat, index) => (
-              <div className="coverage-hero-stat" key={stat.label}>
-                <span className="coverage-hero-stat-icon">
-                  {["⌖", "◷", "⌘"][index] || "✦"}
-                </span>
-                <strong>{stat.value}</strong>
-                <span>{stat.label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
+          <motion.div
+            className="coverage-hero-stats"
+            variants={revealRight}
+          >
+            {Array.isArray(coverageStats) &&
+              coverageStats.map((stat, index) => (
+                <div className="coverage-hero-stat" key={stat.label}>
+                  <span className="coverage-hero-stat-icon">
+                    {["⌖", "◷", "⌘"][index] || "✦"}
+                  </span>
+                  <strong>{stat.value}</strong>
+                  <span>{stat.label}</span>
+                </div>
+              ))}
+          </motion.div>
+        </motion.div>
 
         {/* ==================================================
             MAIN COVERAGE LAYOUT
@@ -438,10 +513,6 @@ export default function Coverage() {
               zoomControl={false}
               className="coverage-live-map"
             >
-
-
-
-
 
               <TileLayer
                 attribution='&copy; <a href="https://www.maptiler.com/copyright/">MapTiler</a> &copy; OpenStreetMap contributors'

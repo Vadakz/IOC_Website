@@ -1103,10 +1103,7 @@
    REMOVE ALL DECORATIVE DASHES / LINES
    ========================================================== */
 
-*::before,
-*::after {
-  /* Do not use this globally — see safer rule below */
-}
+
 
 /* Section / eyebrow decorative lines */
 .eyebrow::before,

@@ -839,3 +839,26 @@
     font-size: 12px;
   }
 }
+
+
+/* ==========================================================
+   CONSISTENT MANAGEMENT TEAM BODY TYPOGRAPHY
+========================================================== */
+
+/* Managing Director description */
+.team-ceo-content > p {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.8;
+  color: #526b82;
+}
+
+/* Management member descriptions */
+.team-member-content > p {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.8;
+  color: #526b82;
+}

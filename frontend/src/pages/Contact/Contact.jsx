@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { motion } from "framer-motion";
 
 import { useTranslation } from "react-i18next";
 
@@ -1329,7 +1330,12 @@ export default function Contact() {
 
 
 
-                    <div className="contact-page-container contact-hero-content">
+                    <motion.div
+                        className="contact-page-container contact-hero-content"
+                        initial={{ opacity: 0, y: 35 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.8, ease: "easeOut" }}
+                    >
 
 
 
@@ -1415,7 +1421,7 @@ export default function Contact() {
 
 
 
-                    </div>
+                    </motion.div>
 
 
 
@@ -1441,7 +1447,13 @@ export default function Contact() {
 
 
 
-                        <div className="contact-section-heading">
+                        <motion.div
+                            className="contact-section-heading"
+                            initial={{ opacity: 0, y: 35 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, amount: 0.25 }}
+                            transition={{ duration: 0.7, ease: "easeOut" }}
+                        >
 
 
 
@@ -1477,7 +1489,7 @@ export default function Contact() {
 
 
 
-                        </div>
+                        </motion.div>
 
 
 
@@ -1547,9 +1559,12 @@ export default function Contact() {
 
                                     return (
 
-                                        <a
-
+                                        <motion.a
                                             key={card.id}
+                                            initial={{ opacity: 0, x: 45 }}
+                                            whileInView={{ opacity: 1, x: 0 }}
+                                            viewport={{ once: true, amount: 0.2 }}
+                                            transition={{ duration: 0.65, delay: (card.id - 1) * 0.15, ease: "easeOut" }}
 
                                             href={card.href}
 
@@ -1587,7 +1602,7 @@ export default function Contact() {
 
                                             {cardContent}
 
-                                        </a>
+                                        </motion.a>
 
                                     );
 
@@ -1599,17 +1614,19 @@ export default function Contact() {
 
                                 return (
 
-                                    <div
-
+                                    <motion.div
                                         key={card.id}
-
                                         className="contact-info-card"
+                                        initial={{ opacity: 0, x: 45 }}
+                                        whileInView={{ opacity: 1, x: 0 }}
+                                        viewport={{ once: true, amount: 0.2 }}
+                                        transition={{ duration: 0.65, delay: (card.id - 1) * 0.15, ease: "easeOut" }}
 
                                     >
 
                                         {cardContent}
 
-                                    </div>
+                                    </motion.div>
 
                                 );
 
@@ -1669,7 +1686,13 @@ export default function Contact() {
 
 
 
-                            <div className="contact-form-visual">
+                            <motion.div
+                                className="contact-form-visual"
+                                initial={{ opacity: 0, x: -55 }}
+                                whileInView={{ opacity: 1, x: 0 }}
+                                viewport={{ once: true, amount: 0.15 }}
+                                transition={{ duration: 0.8, ease: "easeOut" }}
+                            >
 
 
 
@@ -1779,7 +1802,7 @@ export default function Contact() {
 
 
 
-                            </div>
+                            </motion.div>
 
 
 
@@ -1793,7 +1816,13 @@ export default function Contact() {
 
 
 
-                            <div className="contact-form-panel">
+                            <motion.div
+                                className="contact-form-panel"
+                                initial={{ opacity: 0, x: 55 }}
+                                whileInView={{ opacity: 1, x: 0 }}
+                                viewport={{ once: true, amount: 0.15 }}
+                                transition={{ duration: 0.8, delay: 0.12, ease: "easeOut" }}
+                            >
 
 
 
@@ -3351,7 +3380,7 @@ export default function Contact() {
 
 
 
-                            </div>
+                            </motion.div>
 
 
 

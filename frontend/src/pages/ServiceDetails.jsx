@@ -1,3 +1,4 @@
+
 import { Link, useParams } from "react-router-dom";
 
 import {
@@ -7,6 +8,7 @@ import {
 } from "react-icons/fa";
 
 import { useTranslation } from "react-i18next";
+import { motion } from "framer-motion";
 
 import services from "../data/services";
 
@@ -19,11 +21,9 @@ import janitorialImage from "../assets/images/services/janitorial.png";
 import mepImage from "../assets/images/services/mep.png";
 import hardFacilityImage from "../assets/images/services/hard-facility-management.png";
 
-
 import wasteContainerRange from "../assets/images/services/waste-container-range.png";
 import wasteFleetCompactors from "../assets/images/services/waste-fleet-compactors.png";
 import sewageDisposalFleet from "../assets/images/services/sewage-disposal-fleet.png";
-
 
 import "./ServiceDetails.css";
 
@@ -79,6 +79,130 @@ export default function ServiceDetails() {
 
   const isHardFacility =
     service.slug === "Hard-Facility-Management";
+
+  /* ==========================================================
+     SERVICE ANIMATION COMPONENTS
+     Enabled for Waste Management and Soft Facility Management.
+  ========================================================== */
+
+  const shouldAnimateService =
+    isWasteManagement ||
+    isSoftFacility ||
+    isPestControl ||
+    isJanitorial;
+
+  const MotionDiv = shouldAnimateService ? motion.div : "div";
+  const MotionFigure = shouldAnimateService ? motion.figure : "figure";
+  const MotionAside = shouldAnimateService ? motion.aside : "aside";
+  const MotionArticle = isWasteManagement ? motion.article : "article";
+  const MotionOl = shouldAnimateService ? motion.ol : "ol";
+  const MotionLi = shouldAnimateService ? motion.li : "li";
+  const MotionSection = isSoftFacility ? motion.section : "section";
+
+  /* ==========================================================
+     HERO ANIMATIONS
+  ========================================================== */
+
+  const heroTextAnimation = shouldAnimateService
+    ? {
+      initial: { opacity: 0, y: 28 },
+      animate: { opacity: 1, y: 0 },
+      transition: {
+        duration: 0.8,
+        delay: 0.15,
+        ease: [0.22, 1, 0.36, 1],
+      },
+    }
+    : {};
+
+  const heroImageAnimation = shouldAnimateService
+    ? {
+      initial: { opacity: 0, x: 45 },
+      animate: { opacity: 1, x: 0 },
+      transition: {
+        duration: 1,
+        delay: 0.25,
+        ease: [0.22, 1, 0.36, 1],
+      },
+    }
+    : {};
+
+  const heroOutcomesAnimation = shouldAnimateService
+    ? {
+      initial: { opacity: 0, y: 25 },
+      animate: { opacity: 1, y: 0 },
+      transition: {
+        duration: 0.75,
+        delay: 0.5,
+        ease: [0.22, 1, 0.36, 1],
+      },
+    }
+    : {};
+
+  /* ==========================================================
+     SCROLL REVEAL ANIMATION
+  ========================================================== */
+
+  const scrollReveal = shouldAnimateService
+    ? {
+      initial: { opacity: 0, y: 35 },
+      whileInView: { opacity: 1, y: 0 },
+      viewport: { once: true, amount: 0.2 },
+      transition: {
+        duration: 0.8,
+        ease: [0.22, 1, 0.36, 1],
+      },
+    }
+    : {};
+
+  /* ==========================================================
+     EQUIPMENT ANIMATION
+  ========================================================== */
+
+  const equipmentAnimation = (delay = 0) =>
+    isWasteManagement
+      ? {
+        initial: { opacity: 0, y: 35 },
+        whileInView: { opacity: 1, y: 0 },
+        viewport: { once: true, amount: 0.2 },
+        transition: {
+          duration: 0.75,
+          delay,
+          ease: [0.22, 1, 0.36, 1],
+        },
+      }
+      : {};
+
+  /* ==========================================================
+     PROCESS STAGGER ANIMATION
+  ========================================================== */
+
+  const processContainer = {
+    hidden: {},
+
+    visible: {
+      transition: {
+        staggerChildren: 0.16,
+      },
+    },
+  };
+
+  const processItem = {
+    hidden: {
+      opacity: 0,
+      y: 25,
+    },
+
+    visible: {
+      opacity: 1,
+      y: 0,
+
+      transition: {
+        duration: 0.65,
+        ease: [0.22, 1, 0.36, 1],
+      },
+    },
+  };
 
   /* ==========================================================
      SERVICE ICON
@@ -180,8 +304,10 @@ export default function ServiceDetails() {
                  HERO CONTENT
               ================================================== */}
 
-              <div className="service-hero-copy">
-
+              <MotionDiv
+                className="service-hero-copy"
+                {...heroTextAnimation}
+              >
                 <div
                   className="service-details-icon"
                   aria-hidden="true"
@@ -211,16 +337,16 @@ export default function ServiceDetails() {
                     aria-hidden="true"
                   />
                 </Link>
-
-              </div>
+              </MotionDiv>
 
               {/* ==================================================
                  HERO IMAGE
               ================================================== */}
 
               {heroImage && (
-                <figure
+                <MotionFigure
                   className={`service-hero-visual ${heroVisualModifierClass}`}
+                  {...heroImageAnimation}
                 >
                   <img
                     className="service-hero-image"
@@ -239,18 +365,19 @@ export default function ServiceDetails() {
                       alt="IOC ECO Logo"
                     />
                   )}
-                </figure>
+                </MotionFigure>
               )}
 
               {/* ==================================================
                  SERVICE OUTCOMES
               ================================================== */}
 
-              <aside
+              <MotionAside
                 className="service-outcomes"
                 aria-label={t(
                   "serviceDetails.benefitsLabel"
                 )}
+                {...heroOutcomesAnimation}
               >
                 <span>
                   {t("serviceDetails.expect")}
@@ -267,7 +394,7 @@ export default function ServiceDetails() {
                     )
                   )}
                 </ul>
-              </aside>
+              </MotionAside>
 
             </div>
           </div>
@@ -285,8 +412,10 @@ export default function ServiceDetails() {
                OVERVIEW
             ================================================== */}
 
-            <div className="service-overview">
-
+            <MotionDiv
+              className="service-overview"
+              {...scrollReveal}
+            >
               <span className="service-details-label">
                 {t("serviceDetails.overview")}
               </span>
@@ -320,15 +449,16 @@ export default function ServiceDetails() {
                 </div>
 
               </div>
-
-            </div>
+            </MotionDiv>
 
             {/* ==================================================
                CAPABILITIES
             ================================================== */}
 
-            <aside className="service-feature-box">
-
+            <MotionAside
+              className="service-feature-box"
+              {...scrollReveal}
+            >
               <span className="service-feature-kicker">
                 {t("serviceDetails.capabilities")}
               </span>
@@ -352,8 +482,7 @@ export default function ServiceDetails() {
                   )
                 )}
               </ul>
-
-            </aside>
+            </MotionAside>
 
           </div>
         </section>
@@ -364,7 +493,16 @@ export default function ServiceDetails() {
         ====================================================== */}
 
         {isSoftFacility && (
-          <section className="soft-mep-section">
+          <MotionSection
+            className="soft-mep-section"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{
+              duration: 0.8,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          >
 
             <div className="container">
 
@@ -372,7 +510,17 @@ export default function ServiceDetails() {
                  MEP HEADER
               ================================================== */}
 
-              <div className="soft-mep-header">
+              <MotionDiv
+                className="soft-mep-header"
+                initial={{ opacity: 0, y: 25 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.75,
+                  delay: 0.1,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+              >
 
                 <div>
 
@@ -395,7 +543,7 @@ export default function ServiceDetails() {
                   )}
                 </p>
 
-              </div>
+              </MotionDiv>
 
               {/* ==================================================
                  MEP CONTENT
@@ -407,7 +555,17 @@ export default function ServiceDetails() {
                    MEP IMAGE
                 ============================================== */}
 
-                <div className="soft-mep-image">
+                <MotionDiv
+                  className="soft-mep-image"
+                  initial={{ opacity: 0, x: -30 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.8,
+                    delay: 0.1,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
 
                   <img
                     src={mepImage}
@@ -432,17 +590,41 @@ export default function ServiceDetails() {
 
                   </div>
 
-                </div>
+                </MotionDiv>
 
                 {/* ==============================================
                    MEP SERVICES
                 ============================================== */}
 
-                <div className="soft-mep-list">
+                <MotionDiv
+                  className="soft-mep-list"
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.15 }}
+                  variants={{
+                    hidden: {},
+                    visible: {
+                      transition: { staggerChildren: 0.14 },
+                    },
+                  }}
+                >
 
                   {/* Mechanical */}
 
-                  <div className="soft-mep-item">
+                  <motion.div
+                    className="soft-mep-item"
+                    variants={{
+                      hidden: { opacity: 0, y: 22 },
+                      visible: {
+                        opacity: 1,
+                        y: 0,
+                        transition: {
+                          duration: 0.6,
+                          ease: [0.22, 1, 0.36, 1],
+                        },
+                      },
+                    }}
+                  >
 
                     <span>
                       01
@@ -464,11 +646,24 @@ export default function ServiceDetails() {
 
                     </div>
 
-                  </div>
+                  </motion.div>
 
                   {/* Electrical */}
 
-                  <div className="soft-mep-item">
+                  <motion.div
+                    className="soft-mep-item"
+                    variants={{
+                      hidden: { opacity: 0, y: 22 },
+                      visible: {
+                        opacity: 1,
+                        y: 0,
+                        transition: {
+                          duration: 0.6,
+                          ease: [0.22, 1, 0.36, 1],
+                        },
+                      },
+                    }}
+                  >
 
                     <span>
                       02
@@ -490,11 +685,24 @@ export default function ServiceDetails() {
 
                     </div>
 
-                  </div>
+                  </motion.div>
 
                   {/* Plumbing */}
 
-                  <div className="soft-mep-item">
+                  <motion.div
+                    className="soft-mep-item"
+                    variants={{
+                      hidden: { opacity: 0, y: 22 },
+                      visible: {
+                        opacity: 1,
+                        y: 0,
+                        transition: {
+                          duration: 0.6,
+                          ease: [0.22, 1, 0.36, 1],
+                        },
+                      },
+                    }}
+                  >
 
                     <span>
                       03
@@ -516,11 +724,24 @@ export default function ServiceDetails() {
 
                     </div>
 
-                  </div>
+                  </motion.div>
 
                   {/* HVAC */}
 
-                  <div className="soft-mep-item">
+                  <motion.div
+                    className="soft-mep-item"
+                    variants={{
+                      hidden: { opacity: 0, y: 22 },
+                      visible: {
+                        opacity: 1,
+                        y: 0,
+                        transition: {
+                          duration: 0.6,
+                          ease: [0.22, 1, 0.36, 1],
+                        },
+                      },
+                    }}
+                  >
 
                     <span>
                       04
@@ -542,9 +763,9 @@ export default function ServiceDetails() {
 
                     </div>
 
-                  </div>
+                  </motion.div>
 
-                </div>
+                </MotionDiv>
 
               </div>
 
@@ -552,7 +773,17 @@ export default function ServiceDetails() {
                  MEP SUPPORT AREAS
               ================================================== */}
 
-              <div className="soft-mep-bottom">
+              <MotionDiv
+                className="soft-mep-bottom"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.65,
+                  delay: 0.2,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+              >
 
                 <span>
                   {t(
@@ -578,10 +809,10 @@ export default function ServiceDetails() {
                   )}
                 </span>
 
-              </div>
+              </MotionDiv>
 
             </div>
-          </section>
+          </MotionSection>
         )}
 
         {/* ======================================================
@@ -598,8 +829,10 @@ export default function ServiceDetails() {
                  SECTION HEADER
               ================================================== */}
 
-              <div className="waste-equipment-heading">
-
+              <MotionDiv
+                className="waste-equipment-heading"
+                {...scrollReveal}
+              >
                 <span className="service-details-label">
                   {t(
                     "serviceDetails.wasteEquipment.label"
@@ -629,14 +862,16 @@ export default function ServiceDetails() {
                   )}
                 </p>
 
-              </div>
+              </MotionDiv>
 
               {/* ==================================================
                  01. CONTAINER SOLUTIONS
               ================================================== */}
 
-              <article className="waste-equipment-block">
-
+              <MotionArticle
+                className="waste-equipment-block"
+                {...equipmentAnimation(0)}
+              >
                 <div className="waste-equipment-block-heading">
 
                   <span>
@@ -672,14 +907,16 @@ export default function ServiceDetails() {
 
                 </div>
 
-              </article>
+              </MotionArticle>
 
               {/* ==================================================
                  02. COLLECTION & COMPACTION
               ================================================== */}
 
-              <article className="waste-equipment-block">
-
+              <MotionArticle
+                className="waste-equipment-block"
+                {...equipmentAnimation(0.12)}
+              >
                 <div className="waste-equipment-block-heading">
 
                   <span>
@@ -715,19 +952,21 @@ export default function ServiceDetails() {
 
                 </div>
 
-              </article>
+              </MotionArticle>
+
               {/* ==================================================
                  03. SEWAGE DISPOSAL
               ================================================== */}
 
-              <article className="waste-equipment-block">
-
+              <MotionArticle
+                className="waste-equipment-block"
+                {...equipmentAnimation(0.24)}
+              >
                 <div className="waste-equipment-block-heading">
 
                   <span>
                     03
                   </span>
-
 
                   <div>
 
@@ -736,7 +975,6 @@ export default function ServiceDetails() {
                         "serviceDetails.wasteEquipment.sewage.title"
                       )}
                     </h3>
-
 
                     <p>
                       {t(
@@ -747,7 +985,6 @@ export default function ServiceDetails() {
                   </div>
 
                 </div>
-
 
                 <div className="waste-equipment-image-card">
 
@@ -760,16 +997,12 @@ export default function ServiceDetails() {
 
                 </div>
 
-
-              </article>
-
+              </MotionArticle>
 
             </div>
 
-
           </section>
         )}
-
 
         {/* ======================================================
            SERVICE PROCESS
@@ -779,7 +1012,10 @@ export default function ServiceDetails() {
 
           <div className="container">
 
-            <div className="service-process-heading">
+            <MotionDiv
+              className="service-process-heading"
+              {...scrollReveal}
+            >
 
               <div>
 
@@ -803,14 +1039,43 @@ export default function ServiceDetails() {
                 )}
               </p>
 
-            </div>
+            </MotionDiv>
 
-            <ol className="service-process-grid">
+            <MotionOl
+              className="service-process-grid"
+              variants={
+                shouldAnimateService
+                  ? processContainer
+                  : undefined
+              }
+              initial={
+                shouldAnimateService
+                  ? "hidden"
+                  : false
+              }
+              whileInView={
+                shouldAnimateService
+                  ? "visible"
+                  : undefined
+              }
+              viewport={
+                shouldAnimateService
+                  ? { once: true, amount: 0.2 }
+                  : undefined
+              }
+            >
 
               {localizedService.process.map(
                 (step, index) => (
 
-                  <li key={step.title}>
+                  <MotionLi
+                    key={step.title}
+                    variants={
+                      shouldAnimateService
+                        ? processItem
+                        : undefined
+                    }
+                  >
 
                     <span>
                       {String(index + 1).padStart(
@@ -827,12 +1092,12 @@ export default function ServiceDetails() {
                       {step.text}
                     </p>
 
-                  </li>
+                  </MotionLi>
 
                 )
               )}
 
-            </ol>
+            </MotionOl>
 
           </div>
 

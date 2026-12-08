@@ -1,6 +1,6 @@
-
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { motion } from "framer-motion";
 
 import clients from "../data/clients";
 import PageTransition from "../components/PageTransition";
@@ -74,6 +74,55 @@ const industries = [
   },
 ];
 
+const MotionLink = motion(Link);
+
+const ease = [0.22, 1, 0.36, 1];
+
+const revealUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.75, ease },
+  },
+};
+
+const revealFromLeft = {
+  hidden: { opacity: 0, x: -35 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.8, ease },
+  },
+};
+
+const revealFromRight = {
+  hidden: { opacity: 0, x: 35 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.8, ease },
+  },
+};
+
+const staggerContainer = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.12,
+    },
+  },
+};
+
+const cardReveal = {
+  hidden: { opacity: 0, x: 45 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.65, ease },
+  },
+};
+
 export default function IndustriesPage() {
   const { t } = useTranslation();
 
@@ -91,22 +140,47 @@ export default function IndustriesPage() {
 
         <section className="clients-section" id="clients">
           <div className="industries-page-container">
-            <div className="clients-section-header">
+            <motion.div
+              className="clients-section-header"
+              variants={revealUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+            >
               <div>
                 <span>{t("industries.clientsLabel")}</span>
                 <h2>{t("industries.clientsTitle")}</h2>
               </div>
 
               <p>{t("industries.clientsDescription")}</p>
-            </div>
+            </motion.div>
           </div>
 
-          <div className="clients-marquee">
+          {/* Keep the existing CSS marquee movement unchanged. */}
+          <motion.div
+            className="clients-marquee"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{
+              duration: 0.8,
+              delay: 0.1,
+              ease,
+            }}
+          >
             <div className="clients-track">
               {movingClients.map((client, index) => (
-                <article
+                <motion.article
                   className="client-logo-card"
                   key={`${client.name}-${index}`}
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{
+                    duration: 0.55,
+                    delay: (index % clients.length) * 0.07,
+                    ease,
+                  }}
                 >
                   <img
                     src={client.logo}
@@ -116,13 +190,13 @@ export default function IndustriesPage() {
                   />
 
                   <span>{client.name}</span>
-                </article>
+                </motion.article>
               ))}
             </div>
-          </div>
+          </motion.div>
         </section>
 
-        {/* MINIMAL INDUSTRIES SECTION */}
+        {/* INDUSTRIES OVERVIEW SECTION */}
 
         <section
           className="industries-overview"
@@ -132,7 +206,13 @@ export default function IndustriesPage() {
 
             {/* LEFT CONTENT */}
 
-            <div className="industries-overview-copy">
+            <motion.div
+              className="industries-overview-copy"
+              variants={revealFromLeft}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+            >
               <span className="industries-section-label">
                 {t("industries.expertiseLabel")}
               </span>
@@ -145,7 +225,7 @@ export default function IndustriesPage() {
                 {t("industries.expertiseDescription")}
               </p>
 
-              <Link
+              {/*<Link
                 to="/contact"
                 className="industries-explore-button"
               >
@@ -153,14 +233,35 @@ export default function IndustriesPage() {
                 <span aria-hidden="true">
                   {t("common.arrow")}
                 </span>
-              </Link>
+              </Link>*/}
 
-              <div className="industries-copy-decoration">
-                <span />
-                <span />
-                <span />
-              </div>
-            </div>
+              <motion.div
+                className="industries-copy-decoration"
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.2 }}
+                variants={{
+                  hidden: {},
+                  visible: {
+                    transition: { staggerChildren: 0.14, delayChildren: 0.25 },
+                  },
+                }}
+              >
+                {[0, 1, 2].map((item) => (
+                  <motion.span
+                    key={item}
+                    variants={{
+                      hidden: { opacity: 0, scaleX: 0 },
+                      visible: {
+                        opacity: 1,
+                        scaleX: 1,
+                        transition: { duration: 0.5, ease },
+                      },
+                    }}
+                  />
+                ))}
+              </motion.div>
+            </motion.div>
 
             {/* RIGHT INDUSTRY CARDS */}
 
@@ -169,13 +270,31 @@ export default function IndustriesPage() {
                 const translatedIndustry = localizedIndustries[index];
 
                 return (
-                  <article
+                  <motion.article
                     className="industries-page-card"
                     key={industry.title}
+                    initial={{ opacity: 0, x: 70 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{
+                      duration: 0.7,
+                      delay: index * 0.3,
+                      ease,
+                    }}
                   >
-                    <div className="industries-page-icon">
+                    <motion.div
+                      className="industries-page-icon"
+                      initial={{ opacity: 0, scale: 0.75 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{
+                        duration: 0.5,
+                        delay: 0.12 + index * 0.04,
+                        ease,
+                      }}
+                    >
                       {industry.icon}
-                    </div>
+                    </motion.div>
 
                     <div className="industries-card-text">
                       <h3>{translatedIndustry.title}</h3>
@@ -185,7 +304,7 @@ export default function IndustriesPage() {
                     <span className="industries-card-number">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                  </article>
+                  </motion.article>
                 );
               })}
             </div>
@@ -196,19 +315,28 @@ export default function IndustriesPage() {
         {/* CONTACT CTA */}
 
         <section className="industries-cta">
-          <div className="industries-page-container industries-cta-content">
-            <div>
+          <motion.div
+            className="industries-page-container industries-cta-content"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.25 }}
+            variants={staggerContainer}
+          >
+            <motion.div variants={revealFromLeft}>
               <span>{t("industries.partnerLabel")}</span>
               <h2>{t("industries.partnerTitle")}</h2>
-            </div>
+            </motion.div>
 
-            <Link to="/contact">
+            <MotionLink
+              to="/contact"
+              variants={revealFromRight}
+            >
               {t("industries.partnerButton")}
               <span aria-hidden="true">
                 {t("common.arrow")}
               </span>
-            </Link>
-          </div>
+            </MotionLink>
+          </motion.div>
         </section>
 
       </main>

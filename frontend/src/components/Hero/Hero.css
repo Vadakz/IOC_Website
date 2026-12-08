@@ -51,7 +51,7 @@
 
 .hero-content {
   max-width: 720px;
-  animation: heroContentEnter 0.8s ease both;
+ 
 }
 
 .hero-eyebrow {
@@ -175,7 +175,7 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 14px;
-  animation: heroStatsEnter 0.85s 0.15s ease both;
+
 }
 
 .hero-stat-card {
