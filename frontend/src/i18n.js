@@ -1028,6 +1028,45 @@ const en = {
       workplace: "Workplace"
     },
 
+        articles: {
+      1: {
+        title: "The Future of Integrated Facility Management",
+        description: "Discover how integrated facility management brings multiple services together to improve operational efficiency, service quality and business performance.",
+        date: "November 2026",
+        readTime: "5 min read"
+      },
+      2: {
+        title: "Building a More Sustainable Future",
+        description: "Explore the importance of sustainable practices in facility operations, resource management and responsible business growth.",
+        date: "November 2026",
+        readTime: "4 min read"
+      },
+      3: {
+        title: "Why Operational Excellence Matters",
+        description: "Understand how structured processes, skilled teams and consistent service delivery contribute to reliable operational performance.",
+        date: "October 2026",
+        readTime: "6 min read"
+      },
+      4: {
+        title: "Technology Transforming Facility Management",
+        description: "From digital monitoring to smarter maintenance planning, technology is changing how facilities are managed and maintained.",
+        date: "October 2026",
+        readTime: "5 min read"
+      },
+      5: {
+        title: "Creating Better Workplace Environments",
+        description: "A well-managed workplace helps improve employee comfort, safety, productivity and the overall building occupant experience.",
+        date: "September 2026",
+        readTime: "4 min read"
+      },
+      6: {
+        title: "The Importance of Preventive Maintenance",
+        description: "Discover how scheduled inspections and preventive maintenance help reduce unexpected downtime and extend the operational life of assets.",
+        date: "September 2026",
+        readTime: "5 min read"
+      }
+    },
+
     comingSoon: "Article coming soon",
     noArticles: "No articles found",
     noArticlesDescription: "There are currently no articles in this category.",
@@ -2415,6 +2454,45 @@ const ar = {
       sustainability: "الاستدامة",
       technology: "التكنولوجيا",
       workplace: "بيئة العمل"
+    },
+
+        articles: {
+      1: {
+        title: "مستقبل الإدارة المتكاملة للمرافق",
+        description: "اكتشف كيف تجمع الإدارة المتكاملة للمرافق بين خدمات متعددة لتحسين الكفاءة التشغيلية وجودة الخدمات وأداء الأعمال.",
+        date: "نوفمبر 2026",
+        readTime: "5 دقائق للقراءة"
+      },
+      2: {
+        title: "بناء مستقبل أكثر استدامة",
+        description: "تعرّف على أهمية الممارسات المستدامة في تشغيل المرافق وإدارة الموارد وتعزيز نمو الأعمال بمسؤولية.",
+        date: "نوفمبر 2026",
+        readTime: "4 دقائق للقراءة"
+      },
+      3: {
+        title: "لماذا يُعد التميز التشغيلي مهماً؟",
+        description: "تعرّف على دور العمليات المنظمة والفرق المؤهلة وتقديم الخدمات باستمرار في تحقيق أداء تشغيلي موثوق.",
+        date: "أكتوبر 2026",
+        readTime: "6 دقائق للقراءة"
+      },
+      4: {
+        title: "التكنولوجيا تُحدث تحولاً في إدارة المرافق",
+        description: "من المراقبة الرقمية إلى التخطيط الأكثر ذكاءً للصيانة، تُغيّر التكنولوجيا أساليب إدارة المرافق وصيانتها.",
+        date: "أكتوبر 2026",
+        readTime: "5 دقائق للقراءة"
+      },
+      5: {
+        title: "تهيئة بيئات عمل أفضل",
+        description: "تسهم بيئة العمل المُدارة بكفاءة في تعزيز راحة الموظفين وسلامتهم وإنتاجيتهم وتحسين تجربة شاغلي المبنى.",
+        date: "سبتمبر 2026",
+        readTime: "4 دقائق للقراءة"
+      },
+      6: {
+        title: "أهمية الصيانة الوقائية",
+        description: "تعرّف على كيفية مساهمة الفحوصات المجدولة والصيانة الوقائية في تقليل التوقفات غير المتوقعة وإطالة العمر التشغيلي للأصول.",
+        date: "سبتمبر 2026",
+        readTime: "5 دقائق للقراءة"
+      }
     },
 
     comingSoon: "المقال قادم قريباً",

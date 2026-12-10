@@ -734,3 +734,23 @@
     animation-duration: 0.01ms !important;
   }
 }
+
+
+/* =========================================
+   INSIGHTS PAGE - ARABIC RTL
+========================================= */
+
+.insights-page[dir="rtl"] .insights-featured-badge {
+  left: auto;
+  right: 22px;
+}
+
+.insights-page[dir="rtl"] .insights-card-category {
+  left: auto;
+  right: 15px;
+}
+
+.insights-page[dir="rtl"] .insights-hero-decoration {
+  right: auto;
+  left: -110px;
+}

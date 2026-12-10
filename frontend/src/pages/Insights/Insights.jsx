@@ -1,7 +1,7 @@
-
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { motion } from "framer-motion";
 
 import "./Insights.css";
 
@@ -76,17 +76,36 @@ const articles = [
 ];
 
 const categories = [
-  "All",
-  "Facility Management",
-  "Operations",
-  "Sustainability",
-  "Technology",
-  "Workplace",
+  { value: "All", translationKey: "all" },
+  { value: "Facility Management", translationKey: "facilityManagement" },
+  { value: "Operations", translationKey: "operations" },
+  { value: "Sustainability", translationKey: "sustainability" },
+  { value: "Technology", translationKey: "technology" },
+  { value: "Workplace", translationKey: "workplace" },
 ];
 
 function Insights() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [activeCategory, setActiveCategory] = useState("All");
+  const isArabic = i18n.resolvedLanguage?.startsWith("ar");
+
+  const reveal = {
+    hidden: { opacity: 0, y: 32 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
+    },
+  };
+
+  const slideFromRight = {
+    hidden: { opacity: 0, x: 55 },
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: { duration: 0.75, ease: [0.22, 1, 0.36, 1] },
+    },
+  };
 
   const featuredArticle = articles.find((article) => article.featured);
 
@@ -94,38 +113,72 @@ function Insights() {
     activeCategory === "All"
       ? articles.filter((article) => !article.featured)
       : articles.filter(
-          (article) =>
-            article.category === activeCategory && !article.featured
-        );
+        (article) =>
+          article.category === activeCategory && !article.featured
+      );
+
+  const articleTranslation = (article, field) => {
+    const key = `insights.articles.${article.id}.${field}`;
+
+    return i18n.getResource(
+      i18n.resolvedLanguage || i18n.language,
+      "translation",
+      key
+    ) || article[field];
+  };
+
+  const categoryTranslationKey = {
+    "Facility Management": "facilityManagement",
+    Operations: "operations",
+    Sustainability: "sustainability",
+    Technology: "technology",
+    Workplace: "workplace",
+  };
+
+  const translatedCategory = (category) => {
+    const key = categoryTranslationKey[category];
+    return key
+      ? t(`insights.categories.${key}`, category)
+      : category;
+  };
 
   return (
-    <main className="insights-page">
-
+    <main className="insights-page" dir={isArabic ? "rtl" : "ltr"}>
       {/* PAGE HERO */}
       <section className="insights-hero">
         <div className="insights-hero-overlay"></div>
 
         <div className="insights-container insights-hero-content">
-          <span className="insights-eyebrow">
+          <motion.span
+            className="insights-eyebrow"
+            variants={reveal}
+            initial="hidden"
+            animate="visible"
+          >
             {t("insights.eyebrow", "KNOWLEDGE. PERSPECTIVES. INNOVATION.")}
-          </span>
+          </motion.span>
 
-          <h1>
+          <motion.h1
+            variants={reveal}
+            initial="hidden"
+            animate="visible"
+            transition={{ delay: 0.12 }}
+          >
             {t("insights.title", "Blogs &")}{" "}
             <span>{t("insights.titleHighlight", "Insights")}</span>
-          </h1>
+          </motion.h1>
 
-          <p>
+          <motion.p
+            variants={reveal}
+            initial="hidden"
+            animate="visible"
+            transition={{ delay: 0.22 }}
+          >
             {t(
               "insights.subtitle",
               "Ideas, insights and perspectives on facility management, operations, sustainability and the future of our industry."
             )}
-          </p>
-
-          {/*<a href="#insights-articles" className="insights-hero-button">
-            {t("insights.exploreButton", "Explore Articles")}
-            <span aria-hidden="true">→</span>
-          </a>*/}
+          </motion.p>
         </div>
 
         <div className="insights-hero-decoration"></div>
@@ -135,8 +188,13 @@ function Insights() {
       {featuredArticle && (
         <section className="insights-featured-section">
           <div className="insights-container">
-
-            <div className="insights-section-heading">
+            <motion.div
+              className="insights-section-heading"
+              variants={reveal}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+            >
               <div>
                 <span className="insights-section-label">
                   {t("insights.featuredLabel", "EDITOR'S PICK")}
@@ -145,13 +203,19 @@ function Insights() {
                   {t("insights.featuredTitle", "Featured Article")}
                 </h2>
               </div>
-            </div>
+            </motion.div>
 
-            <article className="insights-featured-card">
+            <motion.article
+              className="insights-featured-card"
+              variants={reveal}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.18 }}
+            >
               <div className="insights-featured-image">
                 <img
                   src={featuredArticle.image}
-                  alt={featuredArticle.title}
+                  alt={articleTranslation(featuredArticle, "title")}
                   loading="lazy"
                 />
 
@@ -162,23 +226,22 @@ function Insights() {
 
               <div className="insights-featured-content">
                 <div className="insights-article-meta">
-                  <span>{featuredArticle.category}</span>
-                  <span>{featuredArticle.date}</span>
+                  <span>{translatedCategory(featuredArticle.category)}</span>
+                  <span>{articleTranslation(featuredArticle, "date")}</span>
                 </div>
 
-                <h3>{featuredArticle.title}</h3>
+                <h3>{articleTranslation(featuredArticle, "title")}</h3>
 
-                <p>{featuredArticle.description}</p>
+                <p>{articleTranslation(featuredArticle, "description")}</p>
 
                 <div className="insights-featured-footer">
-                  <span>{featuredArticle.readTime}</span>
+                  <span>{articleTranslation(featuredArticle, "readTime")}</span>
                   <span className="insights-coming-soon">
                     {t("insights.comingSoon", "Article coming soon")}
                   </span>
                 </div>
               </div>
-            </article>
-
+            </motion.article>
           </div>
         </section>
       )}
@@ -189,16 +252,19 @@ function Insights() {
         id="insights-articles"
       >
         <div className="insights-container">
-
-          <div className="insights-section-heading insights-list-heading">
+          <motion.div
+            className="insights-section-heading insights-list-heading"
+            variants={reveal}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+          >
             <div>
               <span className="insights-section-label">
                 {t("insights.latestLabel", "STAY INFORMED")}
               </span>
 
-              <h2>
-                {t("insights.latestTitle", "Latest Articles")}
-              </h2>
+              <h2>{t("insights.latestTitle", "Latest Articles")}</h2>
 
               <p>
                 {t(
@@ -207,58 +273,83 @@ function Insights() {
                 )}
               </p>
             </div>
-          </div>
+          </motion.div>
 
           {/* CATEGORY FILTERS */}
-          <div
+          <motion.div
             className="insights-filters"
-            aria-label="Filter articles by category"
+            aria-label={
+              isArabic
+                ? "تصفية المقالات حسب الفئة"
+                : "Filter articles by category"
+            }
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={{
+              hidden: {},
+              visible: { transition: { staggerChildren: 0.07 } },
+            }}
           >
             {categories.map((category) => (
-              <button
-                key={category}
+              <motion.button
+                variants={reveal}
+                key={category.value}
                 type="button"
                 className={
-                  activeCategory === category
+                  activeCategory === category.value
                     ? "insights-filter active"
                     : "insights-filter"
                 }
-                onClick={() => setActiveCategory(category)}
-                aria-pressed={activeCategory === category}
+                onClick={() => setActiveCategory(category.value)}
+                aria-pressed={activeCategory === category.value}
               >
-                {category === "All"
-                  ? t("insights.categories.all", "All")
-                  : category}
-              </button>
+                {t(
+                  `insights.categories.${category.translationKey}`,
+                  category.value
+                )}
+              </motion.button>
             ))}
-          </div>
+          </motion.div>
 
           {/* ARTICLE GRID */}
           {filteredArticles.length > 0 ? (
             <div className="insights-article-grid">
-              {filteredArticles.map((article) => (
-                <article className="insights-article-card" key={article.id}>
+              {filteredArticles.map((article, index) => (
+                <motion.article
+                  className="insights-article-card"
+                  key={article.id}
+                  variants={slideFromRight}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{
+                    duration: 0.75,
+                    delay: (filteredArticles.length - index - 1) * 0.12,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
                   <div className="insights-card-image">
                     <img
                       src={article.image}
-                      alt={article.title}
+                      alt={articleTranslation(article, "title")}
                       loading="lazy"
                     />
 
                     <span className="insights-card-category">
-                      {article.category}
+                      {translatedCategory(article.category)}
                     </span>
                   </div>
 
                   <div className="insights-card-content">
                     <div className="insights-card-meta">
-                      <span>{article.date}</span>
-                      <span>{article.readTime}</span>
+                      <span>{articleTranslation(article, "date")}</span>
+                      <span>{articleTranslation(article, "readTime")}</span>
                     </div>
 
-                    <h3>{article.title}</h3>
+                    <h3>{articleTranslation(article, "title")}</h3>
 
-                    <p>{article.description}</p>
+                    <p>{articleTranslation(article, "description")}</p>
 
                     <div className="insights-card-footer">
                       <span className="insights-coming-soon">
@@ -266,14 +357,12 @@ function Insights() {
                       </span>
                     </div>
                   </div>
-                </article>
+                </motion.article>
               ))}
             </div>
           ) : (
             <div className="insights-empty-state">
-              <h3>
-                {t("insights.noArticles", "No articles found")}
-              </h3>
+              <h3>{t("insights.noArticles", "No articles found")}</h3>
               <p>
                 {t(
                   "insights.noArticlesDescription",
@@ -282,13 +371,18 @@ function Insights() {
               </p>
             </div>
           )}
-
         </div>
       </section>
 
       {/* CONTACT CTA */}
       <section className="insights-cta">
-        <div className="insights-container insights-cta-content">
+        <motion.div
+          className="insights-container insights-cta-content"
+          variants={reveal}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.25 }}
+        >
           <div>
             <span className="insights-cta-label">
               {t("insights.ctaLabel", "LET'S CONNECT")}
@@ -313,9 +407,8 @@ function Insights() {
             {t("insights.ctaButton", "Contact Us")}
             <span aria-hidden="true">→</span>
           </Link>
-        </div>
+        </motion.div>
       </section>
-
     </main>
   );
 }

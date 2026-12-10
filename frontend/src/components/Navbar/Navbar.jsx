@@ -2,8 +2,8 @@
    IMPORTS
 ========================================================== */
 
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import "./Navbar.css";
@@ -37,6 +37,8 @@ export default function Navbar() {
     ====================================================== */
 
     const navigate = useNavigate();
+    const location = useLocation();
+    const [scrollToHomeTop, setScrollToHomeTop] = useState(false);
 
 
     /* ======================================================
@@ -61,6 +63,46 @@ export default function Navbar() {
         setAboutOpen(false);
         setServicesOpen(false);
     };
+
+
+    /* ======================================================
+       NAVIGATE TO TOP OF HOMEPAGE
+    ====================================================== */
+
+    const goToHomeTop = (event) => {
+        event.preventDefault();
+        closeAllMenus();
+
+        // Request the scroll after the homepage route is active.
+        setScrollToHomeTop(true);
+        navigate("/");
+    };
+
+    useEffect(() => {
+        if (!scrollToHomeTop || location.pathname !== "/") {
+            return;
+        }
+
+        // Wait for React to render the homepage before scrolling.
+        const firstFrame = window.requestAnimationFrame(() => {
+            window.requestAnimationFrame(() => {
+                window.scrollTo({
+                    top: 0,
+                    left: 0,
+                    behavior: "smooth",
+                });
+
+                // Also reset the document scroll positions for browsers
+                // where the document element is the active scroll container.
+                document.documentElement.scrollTop = 0;
+                document.body.scrollTop = 0;
+
+                setScrollToHomeTop(false);
+            });
+        });
+
+        return () => window.cancelAnimationFrame(firstFrame);
+    }, [location.pathname, scrollToHomeTop]);
 
 
     /* ======================================================
@@ -130,7 +172,7 @@ export default function Navbar() {
                 <Link
                     to="/"
                     className="navbar-brand"
-                    onClick={closeAllMenus}
+                    onClick={goToHomeTop}
                 >
 
                     <img

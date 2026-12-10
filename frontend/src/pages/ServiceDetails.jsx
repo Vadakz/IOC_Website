@@ -156,6 +156,64 @@ export default function ServiceDetails() {
     : {};
 
   /* ==========================================================
+     CAPABILITIES CARD — RIGHT TO LEFT REVEAL
+  ========================================================== */
+
+  const featureBoxReveal = shouldAnimateService
+    ? {
+      initial: { opacity: 0, x: 60 },
+      whileInView: { opacity: 1, x: 0 },
+      viewport: { once: true, amount: 0.2 },
+      transition: {
+        duration: 0.85,
+        ease: [0.22, 1, 0.36, 1],
+      },
+    }
+    : {};
+
+  /* ==========================================================
+     MEP SERVICE CARDS — RIGHT TO LEFT, ONE BY ONE
+  ========================================================== */
+
+  const mepCardVariants = {
+    hidden: { opacity: 0, x: 55 },
+    visible: (delay = 0) => ({
+      opacity: 1,
+      x: 0,
+      transition: {
+        duration: 0.65,
+        delay,
+        ease: [0.22, 1, 0.36, 1],
+      },
+    }),
+  };
+
+  /* ==========================================================
+     MEP SUPPORT TABS — SEQUENTIAL REVEAL
+  ========================================================== */
+
+  const mepSupportContainer = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: 0.14,
+      },
+    },
+  };
+
+  const mepSupportItem = {
+    hidden: { opacity: 0, y: 18 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.55,
+        ease: [0.22, 1, 0.36, 1],
+      },
+    },
+  };
+
+  /* ==========================================================
      EQUIPMENT ANIMATION
   ========================================================== */
 
@@ -457,7 +515,7 @@ export default function ServiceDetails() {
 
             <MotionAside
               className="service-feature-box"
-              {...scrollReveal}
+              {...featureBoxReveal}
             >
               <span className="service-feature-kicker">
                 {t("serviceDetails.capabilities")}
@@ -603,9 +661,7 @@ export default function ServiceDetails() {
                   viewport={{ once: true, amount: 0.15 }}
                   variants={{
                     hidden: {},
-                    visible: {
-                      transition: { staggerChildren: 0.14 },
-                    },
+                    visible: {},
                   }}
                 >
 
@@ -613,17 +669,8 @@ export default function ServiceDetails() {
 
                   <motion.div
                     className="soft-mep-item"
-                    variants={{
-                      hidden: { opacity: 0, y: 22 },
-                      visible: {
-                        opacity: 1,
-                        y: 0,
-                        transition: {
-                          duration: 0.6,
-                          ease: [0.22, 1, 0.36, 1],
-                        },
-                      },
-                    }}
+                    custom={0.14}
+                    variants={mepCardVariants}
                   >
 
                     <span>
@@ -652,17 +699,8 @@ export default function ServiceDetails() {
 
                   <motion.div
                     className="soft-mep-item"
-                    variants={{
-                      hidden: { opacity: 0, y: 22 },
-                      visible: {
-                        opacity: 1,
-                        y: 0,
-                        transition: {
-                          duration: 0.6,
-                          ease: [0.22, 1, 0.36, 1],
-                        },
-                      },
-                    }}
+                    custom={0}
+                    variants={mepCardVariants}
                   >
 
                     <span>
@@ -691,17 +729,8 @@ export default function ServiceDetails() {
 
                   <motion.div
                     className="soft-mep-item"
-                    variants={{
-                      hidden: { opacity: 0, y: 22 },
-                      visible: {
-                        opacity: 1,
-                        y: 0,
-                        transition: {
-                          duration: 0.6,
-                          ease: [0.22, 1, 0.36, 1],
-                        },
-                      },
-                    }}
+                    custom={0.42}
+                    variants={mepCardVariants}
                   >
 
                     <span>
@@ -730,17 +759,8 @@ export default function ServiceDetails() {
 
                   <motion.div
                     className="soft-mep-item"
-                    variants={{
-                      hidden: { opacity: 0, y: 22 },
-                      visible: {
-                        opacity: 1,
-                        y: 0,
-                        transition: {
-                          duration: 0.6,
-                          ease: [0.22, 1, 0.36, 1],
-                        },
-                      },
-                    }}
+                    custom={0.28}
+                    variants={mepCardVariants}
                   >
 
                     <span>
@@ -775,39 +795,35 @@ export default function ServiceDetails() {
 
               <MotionDiv
                 className="soft-mep-bottom"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial="hidden"
+                whileInView="visible"
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  duration: 0.65,
-                  delay: 0.2,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
+                variants={mepSupportContainer}
               >
 
-                <span>
+                <motion.span variants={mepSupportItem}>
                   {t(
                     "serviceDetails.softMep.support.preventive"
                   )}
-                </span>
+                </motion.span>
 
-                <span>
+                <motion.span variants={mepSupportItem}>
                   {t(
                     "serviceDetails.softMep.support.inspections"
                   )}
-                </span>
+                </motion.span>
 
-                <span>
+                <motion.span variants={mepSupportItem}>
                   {t(
                     "serviceDetails.softMep.support.repairs"
                   )}
-                </span>
+                </motion.span>
 
-                <span>
+                <motion.span variants={mepSupportItem}>
                   {t(
                     "serviceDetails.softMep.support.building"
                   )}
-                </span>
+                </motion.span>
 
               </MotionDiv>
 

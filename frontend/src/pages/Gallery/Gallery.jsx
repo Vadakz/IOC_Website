@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { FaArrowRight, FaChevronLeft, FaChevronRight, FaTimes } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
+import { motion } from "framer-motion";
 import PageTransition from "../../components/PageTransition";
 import "./Gallery.css";
 
@@ -168,6 +169,10 @@ export default function Gallery() {
               projectClient: "Aqua Arabia",
           };
 
+    const activityItems = selectedProject
+        ? (isArabic ? selectedProject.arabicActivities : selectedProject.activities)
+        : [];
+
     const openProject = () => {
         setSelectedProject(project);
         window.setTimeout(() => {
@@ -227,7 +232,12 @@ export default function Gallery() {
         <PageTransition>
             <main className="gallery-page">
                 <section className="gallery-hero">
-                    <div className="gallery-container gallery-hero-content">
+                    <motion.div
+                        className="gallery-container gallery-hero-content"
+                        initial={{ opacity: 0, y: 35 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                    >
                         <span className="gallery-eyebrow">
                             {content.heroEyebrow}
                         </span>
@@ -235,12 +245,18 @@ export default function Gallery() {
                         <h1>{content.heroTitle}</h1>
 
                         <p>{content.heroText}</p>
-                    </div>
+                    </motion.div>
                 </section>
 
                 <section className="gallery-projects-section">
                     <div className="gallery-container">
-                        <div className="gallery-section-heading">
+                        <motion.div
+                            className="gallery-section-heading"
+                            initial={{ opacity: 0, y: 30 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, amount: 0.25 }}
+                            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                        >
                             <span className="gallery-eyebrow">
                                 {content.ongoing}
                             </span>
@@ -250,9 +266,15 @@ export default function Gallery() {
                             <p>
                                 {project.service} · {project.location}
                             </p>
-                        </div>
+                        </motion.div>
 
-                        <div className="gallery-project-card">
+                        <motion.div
+                            className="gallery-project-card"
+                            initial={{ opacity: 0, x: 65 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            viewport={{ once: true, amount: 0.2 }}
+                            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+                        >
                             <button
                                 type="button"
                                 className="gallery-project-card-main"
@@ -311,7 +333,7 @@ export default function Gallery() {
                             >
                                 <FaArrowRight />
                             </button>
-                        </div>
+                        </motion.div>
                     </div>
                 </section>
 
@@ -321,7 +343,13 @@ export default function Gallery() {
                         className="gallery-project-details"
                     >
                         <div className="gallery-container">
-                            <div className="gallery-detail-header">
+                            <motion.div
+                                className="gallery-detail-header"
+                                initial={{ opacity: 0, y: 28 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true, amount: 0.2 }}
+                                transition={{ duration: 0.7 }}
+                            >
                                 <div>
                                     <span className="gallery-eyebrow">
                                         {content.ongoing}
@@ -347,9 +375,15 @@ export default function Gallery() {
                                 >
                                     {content.back}
                                 </button>
-                            </div>
+                            </motion.div>
 
-                            <div className="gallery-detail-hero">
+                            <motion.div
+                                className="gallery-detail-hero"
+                                initial={{ opacity: 0, scale: 0.97 }}
+                                whileInView={{ opacity: 1, scale: 1 }}
+                                viewport={{ once: true, amount: 0.2 }}
+                                transition={{ duration: 0.85 }}
+                            >
                                 <img
                                     src={selectedProject.cover}
                                     alt={
@@ -358,9 +392,15 @@ export default function Gallery() {
                                             : selectedProject.title
                                     }
                                 />
-                            </div>
+                            </motion.div>
 
-                            <div className="gallery-detail-description">
+                            <motion.div
+                                className="gallery-detail-description"
+                                initial={{ opacity: 0, y: 30 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true, amount: 0.25 }}
+                                transition={{ duration: 0.7 }}
+                            >
                                 <span className="gallery-detail-label">
                                     {content.about}
                                 </span>
@@ -370,67 +410,82 @@ export default function Gallery() {
                                         ? selectedProject.arabicDescription
                                         : selectedProject.description}
                                 </p>
-                            </div>
+                            </motion.div>
 
-                            <div className="gallery-info-grid">
-                                <div>
+                            <motion.div
+                                className="gallery-info-grid"
+                                initial="hidden"
+                                whileInView="visible"
+                                viewport={{ once: true, amount: 0.2 }}
+                                variants={{ visible: { transition: { staggerChildren: 0.12, staggerDirection: -1 } } }}
+                            >
+                                <motion.div variants={{ hidden: { opacity: 0, x: 35 }, visible: { opacity: 1, x: 0 } }} transition={{ duration: 0.55 }}>
                                     <span>{content.client}</span>
                                     <strong>
                                         {isArabic
                                             ? selectedProject.arabicTitle.split(" – ")[0]
                                             : "Aqua Arabia"}
                                     </strong>
-                                </div>
+                                </motion.div>
 
-                                <div>
+                                <motion.div variants={{ hidden: { opacity: 0, x: 35 }, visible: { opacity: 1, x: 0 } }} transition={{ duration: 0.55 }}>
                                     <span>{content.location}</span>
                                     <strong>
                                         {isArabic
                                             ? selectedProject.arabicLocation
                                             : selectedProject.location}
                                     </strong>
-                                </div>
+                                </motion.div>
 
-                                <div>
+                                <motion.div variants={{ hidden: { opacity: 0, x: 35 }, visible: { opacity: 1, x: 0 } }} transition={{ duration: 0.55 }}>
                                     <span>{content.service}</span>
                                     <strong>
                                         {isArabic
                                             ? selectedProject.arabicService
                                             : selectedProject.service}
                                     </strong>
-                                </div>
+                                </motion.div>
 
-                                <div>
+                                <motion.div variants={{ hidden: { opacity: 0, x: 35 }, visible: { opacity: 1, x: 0 } }} transition={{ duration: 0.55 }}>
                                     <span>{content.status}</span>
                                     <strong>
                                         {isArabic
                                             ? selectedProject.arabicStatus
                                             : selectedProject.status}
                                     </strong>
-                                </div>
+                                </motion.div>
 
-                                <div>
+                                <motion.div variants={{ hidden: { opacity: 0, x: 35 }, visible: { opacity: 1, x: 0 } }} transition={{ duration: 0.55 }}>
                                     <span>{content.approach}</span>
                                     <strong>
                                         {isArabic
                                             ? selectedProject.arabicApproach
                                             : selectedProject.approach}
                                     </strong>
-                                </div>
-                            </div>
+                                </motion.div></motion.div>
 
                             <div className="gallery-detail-section gallery-photo-section">
-                                <div className="gallery-detail-heading">
+                                <motion.div
+                                    className="gallery-detail-heading"
+                                    initial={{ opacity: 0, y: 25 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true, amount: 0.25 }}
+                                    transition={{ duration: 0.65 }}
+                                >
                                     <span className="gallery-detail-label">
                                         {content.gallery}
                                     </span>
                                     <h3>{content.gallery}</h3>
-                                </div>
+                                </motion.div>
 
                                 {selectedProject.galleries.map((group) => (
-                                    <div
+                                    <motion.div
                                         className="gallery-photo-group"
                                         key={group.title}
+                                        initial={{ opacity: 0, y: 25 }}
+                                        whileInView={{ opacity: 1, y: 0 }}
+                                        viewport={{ once: true, amount: 0.15 }}
+                                        transition={{ duration: 0.65 }}
                                     >
                                         <h4>
                                             {isArabic
@@ -440,10 +495,17 @@ export default function Gallery() {
 
                                         <div className="gallery-photo-grid">
                                             {group.images.map((image, index) => (
-                                                <button
+                                                <motion.button
                                                     type="button"
                                                     className="gallery-photo-card"
                                                     key={`${group.title}-${index}`}
+                                                    initial={{ opacity: 0, x: 35, y: 12 }}
+                                                    whileInView={{ opacity: 1, x: 0, y: 0 }}
+                                                    viewport={{ once: true, amount: 0.15 }}
+                                                    transition={{
+                                                        duration: 0.5,
+                                                        delay: (group.images.length - index - 1) * 0.07,
+                                                    }}
                                                     onClick={() => openLightbox(image)}
                                                 >
                                                     <img
@@ -451,38 +513,68 @@ export default function Gallery() {
                                                         alt={`${group.title} ${index + 1}`}
                                                     />
                                                     <span>View image</span>
-                                                </button>
+                                                </motion.button>
                                             ))}
                                         </div>
-                                    </div>
+                                    </motion.div>
                                 ))}
                             </div>
 
                             <div className="gallery-detail-section">
-                                <div className="gallery-detail-heading">
+                                <motion.div
+                                    className="gallery-detail-heading"
+                                    initial={{ opacity: 0, y: 25 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true, amount: 0.25 }}
+                                    transition={{ duration: 0.65 }}
+                                >
                                     <span className="gallery-detail-label">
                                         {content.activities}
                                     </span>
                                     <h3>{content.activities}</h3>
-                                </div>
+                                </motion.div>
 
-                                <div className="gallery-activities-grid">
-                                    {(isArabic
-                                        ? selectedProject.arabicActivities
-                                        : selectedProject.activities
-                                    ).map((item) => (
-                                        <div
+                                <motion.div
+                                    className="gallery-activities-grid"
+                                    initial="hidden"
+                                    whileInView="visible"
+                                    viewport={{ once: true, amount: 0.15 }}
+                                    variants={{
+                                        hidden: {},
+                                        visible: {
+                                            transition: {
+                                                staggerChildren: 0.16,
+                                                delayChildren: 0.12,
+                                            },
+                                        },
+                                    }}
+                                >
+                                    {activityItems.map((item, index) => (
+                                        <motion.div
                                             className="gallery-activity-card"
-                                            key={item}
+                                            key={`${item}-${index}`}
+                                            variants={{
+                                                hidden: {
+                                                    opacity: 0,
+                                                    y: 22,
+                                                },
+                                                visible: {
+                                                    opacity: 1,
+                                                    y: 0,
+                                                },
+                                            }}
+                                            transition={{
+                                                duration: 0.48,
+                                                ease: [0.22, 1, 0.36, 1],
+                                            }}
                                         >
                                             <span>✓</span>
                                             <strong>{item}</strong>
-                                        </div>
+                                        </motion.div>
                                     ))}
-                                </div>
+                                </motion.div>
                             </div>
 
-                            
                         </div>
                     </section>
                 )}
